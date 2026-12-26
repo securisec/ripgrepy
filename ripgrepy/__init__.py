@@ -217,6 +217,8 @@ class Ripgrepy(object):
         :return: self
         :rtype: RipGrepOut
         """
+        # end option parsing
+        self.command.append("--")
         self.command.append(self.regex_pattern)
         self.command.append(self.path)
         output = subprocess.run(
@@ -1842,7 +1844,7 @@ class Ripgrepy(object):
         return self
 
     @_logger
-    def type_clear(self) -> Ripgrepy:
+    def type_clear(self, type_pattern: str) -> Ripgrepy:
         """
         Clear the file type globs previously defined for TYPE. This only
         clears the default type definitions that are found inside of
@@ -1851,10 +1853,14 @@ class Ripgrepy(object):
         Note that this MUST be passed to every invocation of ripgrep. Type
         settings are NOT persisted.
 
+        :param type_pattern: Type whose globs are cleared
+        :type type_pattern: str
         :return: self
         :rtype: Ripgrepy
         """
         self.command.append("--type-clear")
+        # rg requires a value here; without one it consumes the "--" added by run()
+        self.command.append(type_pattern)
         return self
 
     @_logger
